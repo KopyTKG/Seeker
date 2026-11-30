@@ -10,7 +10,7 @@ import (
 
 const (
 	CONFIG_SRC = "config.toml"
-	VERSION    = "0.1.0"
+	VERSION    = "0.1.1"
 )
 
 func main() {
