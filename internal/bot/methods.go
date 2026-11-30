@@ -185,7 +185,8 @@ func (b *Bot) SearchCVEs() {
 			if !exists {
 				b.Logger.Debugf("NO [%s]", cve.ID)
 
-				err = b.Vk.Set(ctx, cve.ID, bundle.term, b.Cfg.Current.Cache.Expiration)
+				//err = b.Vk.Set(ctx, cve.ID, bundle.term, b.Cfg.Current.Cache.Expiration)
+				err = nil
 				if err != nil {
 					b.Logger.Errorf("%s", err)
 				}
@@ -200,12 +201,13 @@ func (b *Bot) SearchCVEs() {
 	for _, d := range clean {
 		var tags []string
 		b.Logger.Debugf("Seacher {%s}", d.term)
-		u, _ := gorm.G[model.User](b.Database.ORM).Preload("Terms", func(db gorm.PreloadBuilder) error {
-			db.Where("Query = ?", d.term)
-			return nil
-		}).Find(ctx)
-		if u != nil {
-			for _, user := range u {
+		terms, err := gorm.G[model.Term](b.Database.ORM).Preload("Users", nil).Where("Query = ?", d.term).Find(ctx)
+		if err != nil {
+			b.Logger.ErrorWithStack(err)
+		}
+		for _, term := range terms {
+			b.Logger.Debugf("users len = %d", len(term.Users))
+			for _, user := range term.Users {
 				tags = append(tags, IdToTag(user.Tag))
 				b.Logger.Debugf("tag {%s}", IdToTag(user.Tag))
 			}
