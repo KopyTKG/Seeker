@@ -185,7 +185,7 @@ func (b *Bot) SearchCVEs() {
 			if !exists {
 				b.Logger.Debugf("NO [%s]", cve.ID)
 
-				//err = b.Vk.Set(ctx, cve.ID, bundle.term, b.Cfg.Current.Cache.Expiration)
+				err = b.Vk.Set(ctx, cve.ID, bundle.term, b.Cfg.Current.Cache.Expiration)
 				err = nil
 				if err != nil {
 					b.Logger.Errorf("%s", err)
